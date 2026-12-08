@@ -1,0 +1,15 @@
+- insert:
+    - id: failure-guard
+      name: 'dsh-failure-guard'
+      config:
+        failThreshold: 2      # 同一个工具连续失败 2 次就熔断
+        cancelAfter: 1        # 第一次被拒就掐断整轮（不给第三、第四次）
+        repeatLimit: 2        # 同一份参数最多两次
+        repeatWindowMs: 600000
+        cooldownMs: 60000
+        burstLimit: 12
+        grounding: true
+        quotas:
+          mcp__windows__Screenshot:
+            max: 10
+            windowMs: 600000
